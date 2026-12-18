@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLYken Service uPVC — Premium uPVC Windows & Doors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: { red: '#E11D2E', dark: '#0A0A0A', charcoal: '#171717' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #171717; overflow-x: hidden; margin: 0; }
+        .hidden { display: none !important; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .modal-enter { animation: modalFadeIn 0.2s ease-out forwards; }
+        @keyframes modalFadeIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div class="bg-brand-red text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold tracking-wide">
+        <i class="fa-solid fa-truck-fast mr-1.5"></i>
+        <span>All Over India Delivery Available</span>
+        <span class="hidden sm:inline mx-2 opacity-70">|</span>
+        <span class="block sm:inline font-normal opacity-95 mt-0.5 sm:mt-0">
+            Delivery Charge: It must be given to the customer whose work is to be done.
+        </span>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-brand-dark/95 backdrop-blur-md text-white border-b border-neutral-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <button onclick="handleBrandLogoClick()" class="flex items-center gap-3 text-left focus:outline-none">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-brand-red flex items-center justify-center shrink-0 shadow-md overflow-hidden">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <circle cx="50" cy="50" r="48" fill="#FFFFFF" stroke="#E11D2E" stroke-width="4" />
+                        <path d="M24 22 H46 L42 30 H32 V36 H40 L37 44 H32 V52 H24 Z" fill="#0A0A0A" />
+                        <path d="M50 22 L42 37 L52 52 H62 L52 37 L60 22 Z" fill="#E11D2E" />
+                        <text x="50" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="18" fill="#0A0A0A">FLY<tspan fill="#E11D2E">ken</tspan></text>
+                        <text x="50" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.5" fill="#0A0A0A">— SERVICE —</text>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-base sm:text-xl font-black tracking-tight">FLY<span class="text-brand-red">ken</span> Service</span>
+                    <span class="block text-[10px] sm:text-xs font-semibold text-neutral-400 tracking-widest uppercase">uPVC Windows & Doors</span>
+                </div>
+            </button>
+
+            <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors hover:bg-neutral-800 text-white">Home</button>
+                <button onclick="navigateTo('products')" data-nav="products" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors hover:bg-neutral-800 text-neutral-300">Products</button>
+                <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors hover:bg-neutral-800 text-neutral-300">About Us</button>
+                <button onclick="navigateTo('contact')" data-nav="contact" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-colors hover:bg-neutral-800 text-neutral-300">Contact</button>
+                <button id="desktop-admin-nav" onclick="openAdminLoginModal()" data-nav="admin" class="nav-btn hidden ml-2 px-4 py-2 rounded-xl text-sm font-bold bg-brand-red hover:bg-red-700 text-white transition-colors">
+                    <i class="fa-solid fa-lock mr-1.5"></i>Admin Panel
+                </button>
+            </nav>
+
+            <a href="https://wa.me/919836045589" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow transition-colors">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span>9836045589</span>
+            </a>
+
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-neutral-900 border border-neutral-700 text-white focus:outline-none" aria-label="Toggle menu">
+                <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-neutral-800 px-4 py-4 space-y-2">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-white hover:bg-neutral-800">Home</button>
+            <button onclick="navigateTo('products'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-neutral-800">Products</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-neutral-800">About Us</button>
+            <button onclick="navigateTo('contact'); toggleMobileMenu();" class="block w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-neutral-200 hover:bg-neutral-800">Contact</button>
+            <button id="mobile-admin-nav" onclick="openAdminLoginModal(); toggleMobileMenu();" class="hidden w-full text-left px-4 py-3 rounded-xl text-sm font-bold bg-brand-red text-white">
+                <i class="fa-solid fa-lock mr-1.5"></i>Admin Panel
+            </button>
+            <a href="https://wa.me/919836045589" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full bg-emerald-600 text-white font-bold py-3 rounded-xl mt-2 text-sm">
+                <i class="fa-brands fa-whatsapp text-base"></i> WhatsApp: 9836045589
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-1">
+        <section id="page-home" class="page-section">
+            <div class="relative bg-brand-dark text-white overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(225,29,46,0.22),transparent_55%)]"></div>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900 border border-neutral-700 text-xs font-semibold text-neutral-200">
+                            <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+                            Trusted uPVC Solutions • Howrah, West Bengal
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                            Durable & Modern <span class="text-brand-red">uPVC Windows</span> & Doors
+                        </h1>
+                        <p class="text-neutral-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                            Welcome to <strong>FLYken Service uPVC</strong>. Explore our product catalog crafted for strength, weather protection, and clean architectural style—delivered across India.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="navigateTo('products')" class="bg-brand-red hover:bg-red-700 text-white font-bold px-7 py-3.5 rounded-2xl shadow-lg shadow-red-900/30 transition-all text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-grid-2"></i> Explore Products
+                            </button>
+                            <button onclick="navigateTo('contact')" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold px-7 py-3.5 rounded-2xl transition-all text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-phone"></i> Contact Us
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="w-60 h-60 sm:w-72 sm:h-72 rounded-full bg-white border-4 border-brand-red p-3 shadow-2xl shadow-red-900/40 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="50" cy="50" r="48" fill="#FFFFFF" stroke="#E11D2E" stroke-width="2.5" />
+                                <path d="M24 22 H46 L42 30 H32 V36 H40 L37 44 H32 V52 H24 Z" fill="#0A0A0A" />
+                                <path d="M50 22 L42 37 L52 52 H62 L52 37 L60 22 Z" fill="#E11D2E" />
+                                <text x="50" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="18" fill="#0A0A0A">FLY<tspan fill="#E11D2E">ken</tspan></text>
+                                <text x="50" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.5" fill="#0A0A0A">— SERVICE —</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
+                <div class="bg-white rounded-3xl shadow-xl border border-neutral-200 p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-red-50 text-brand-red flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-truck-fast text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-extrabold text-black text-base sm:text-lg">All Over India Delivery Available</h2>
+                            <p class="text-sm text-neutral-600 mt-0.5">
+                                <strong>Delivery Charge:</strong> It must be given to the customer whose work is to be done.
+                            </p>
+                        </div>
+                    </div>
+                    <button onclick="navigateTo('products')" class="shrink-0 bg-brand-dark hover:bg-neutral-800 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition-colors">
+                        Browse Catalog <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Our Showcase</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-black mt-1">Featured uPVC Products</h2>
+                    </div>
+                    <button onclick="navigateTo('products')" class="text-sm font-bold text-brand-red hover:underline flex items-center gap-1.5">
+                        View All Products <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div id="home-products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <section id="page-products" class="page-section hidden py-10 sm:py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Product Catalog</span>
+                        <h1 class="text-3xl sm:text-4xl font-black text-black mt-1">Explore Our Products</h1>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-red-900 max-w-md">
+                        <p class="font-bold"><i class="fa-solid fa-truck-fast mr-1.5 text-brand-red"></i>All Over India Delivery Available</p>
+                        <p class="mt-0.5 text-red-800">Delivery Charge: It must be given to the customer whose work is to be done.</p>
+                    </div>
+                </div>
+                <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6"></div>
+                <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <section id="page-about" class="page-section hidden py-12 sm:py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl shadow-sm border border-neutral-200 p-6 sm:p-10 md:p-12">
+                    <div class="grid md:grid-cols-12 gap-8 items-center">
+                        <div class="md:col-span-4 flex justify-center">
+                            <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full bg-white border-4 border-brand-red p-2 shadow-xl">
+                                <svg viewBox="0 0 100 100" class="w-full h-full">
+                                    <circle cx="50" cy="50" r="48" fill="#FFFFFF" stroke="#E11D2E" stroke-width="2.5" />
+                                    <path d="M24 22 H46 L42 30 H32 V36 H40 L37 44 H32 V52 H24 Z" fill="#0A0A0A" />
+                                    <path d="M50 22 L42 37 L52 52 H62 L52 37 L60 22 Z" fill="#E11D2E" />
+                                    <text x="50" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="18" fill="#0A0A0A">FLY<tspan fill="#E11D2E">ken</tspan></text>
+                                    <text x="50" y="83" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="8.5" letter-spacing="1.5" fill="#0A0A0A">— SERVICE —</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="md:col-span-8 space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-red-50 text-brand-red text-xs font-bold uppercase tracking-wider">About Our Company</span>
+                            <h2 id="about-display-heading" class="text-2xl sm:text-3xl font-black text-black">Welcome to FLYken Service uPVC</h2>
+                            <div id="about-display-body" class="space-y-4 text-neutral-600 leading-relaxed text-sm sm:text-base whitespace-pre-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-contact" class="page-section hidden py-12 sm:py-16">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Get In Touch</span>
+                    <h1 class="text-3xl sm:text-4xl font-black text-black mt-1">Contact FLYken Service uPVC</h1>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-200 space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-red-50 text-brand-red flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot text-lg"></i></div>
+                            <div><h3 class="font-bold text-black text-base">Office Address</h3><p class="text-sm text-neutral-600 mt-1">Bauria Burikhali, Howrah,<br />West Bengal — 711310</p></div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp text-xl"></i></div>
+                            <div><h3 class="font-bold text-black text-base">WhatsApp / Phone</h3><a href="https://wa.me/919836045589" target="_blank" rel="noopener" class="text-sm font-bold text-emerald-600 hover:underline mt-1 block">+91 9836045589</a></div>
+                        </div>
+                    </div>
+                    <div class="bg-brand-dark text-white rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Delivery Policy</span>
+                            <h3 class="text-xl font-black mt-2">All Over India Delivery Available</h3>
+                            <p class="text-sm text-neutral-300 mt-2 leading-relaxed">Delivery Charge: It must be given to the customer whose work is to be done.</p>
+                        </div>
+                        <a href="https://wa.me/919836045589" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-2xl text-sm transition-colors">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-admin" class="page-section hidden py-10 sm:py-14">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-neutral-200 shadow-sm">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brand-red">Owner Dashboard</span>
+                        <h1 class="text-2xl sm:text-3xl font-black text-black">Admin Panel</h1>
+                    </div>
+                    <button onclick="handleAdminLogout()" class="self-start sm:self-auto px-5 py-2.5 rounded-xl bg-neutral-900 hover:bg-black text-white text-sm font-bold transition-colors">
+                        <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Logout
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchAdminTab('products')" data-admin-tab="products" class="admin-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-brand-dark text-white"><i class="fa-solid fa-box mr-1.5"></i>Products</button>
+                    <button onclick="switchAdminTab('categories')" data-admin-tab="categories" class="admin-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white border border-neutral-300 text-neutral-700"><i class="fa-solid fa-tags mr-1.5"></i>Categories</button>
+                    <button onclick="switchAdminTab('about')" data-admin-tab="about" class="admin-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white border border-neutral-300 text-neutral-700"><i class="fa-solid fa-circle-info mr-1.5"></i>Edit About Us</button>
+                    <button onclick="switchAdminTab('enquiries')" data-admin-tab="enquiries" class="admin-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white border border-neutral-300 text-neutral-700">
+                        <i class="fa-solid fa-envelope mr-1.5"></i>Enquiries <span id="enquiry-count-badge" class="ml-1.5 px-2 py-0.5 rounded-full bg-brand-red text-white text-[10px] font-bold">0</span>
+                    </button>
+                </div>
+
+                <div id="admin-tab-products" class="admin-tab-content space-y-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-200">
+                        <h2 id="product-form-title" class="text-xl font-black text-black mb-4">Add New Product</h2>
+                        <form id="product-form" onsubmit="handleSaveProduct(event)" class="grid sm:grid-cols-2 gap-4">
+                            <input type="hidden" id="edit-product-id" value="" />
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Category *</label>
+                                <select id="prod-category" required class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white"><option value="">Add a category first</option></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Product Name *</label>
+                                <input id="prod-name" type="text" required placeholder="e.g., 2 Track Sliding Window" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Price (₹) (Optional)</label>
+                                <input id="prod-price" type="text" placeholder="Leave blank for Price on Enquiry" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Price Unit</label>
+                                <select id="prod-price-unit" onchange="toggleCustomUnitInput()" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white">
+                                    <option value="/ sq.ft">/ sq.ft</option>
+                                    <option value="/ piece">/ piece</option>
+                                    <option value="/ unit">/ unit</option>
+                                    <option value="/ set">/ set</option>
+                                    <option value="/ rft">/ rft</option>
+                                    <option value="Fixed Price">Fixed Price</option>
+                                    <option value="custom">Custom...</option>
+                                </select>
+                            </div>
+                            <div id="custom-unit-wrapper" class="hidden sm:col-span-2">
+                                <label class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Custom Price Unit</label>
+                                <input id="prod-custom-unit" type="text" placeholder="e.g., / box, / panel" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Product Photo (From Gallery)</label>
+                                <label class="cursor-pointer w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-neutral-900 hover:bg-black text-white text-xs font-bold">
+                                    <i class="fa-solid fa-image text-sm"></i><span>Choose Photo from Gallery</span>
+                                    <input id="prod-photo-file" type="file" accept="image/*" class="hidden" onchange="handlePhotoFileUpload(event)" />
+                                </label>
+                                <div id="prod-photo-preview-wrap" class="hidden mt-2 flex items-center gap-3 p-2 rounded-xl bg-neutral-50 border border-neutral-200">
+                                    <img id="prod-photo-preview" src="" alt="Preview" class="w-16 h-16 object-cover rounded-lg" />
+                                    <div class="flex-1 min-w-0">
+                                        <p id="prod-photo-status" class="text-xs font-semibold text-emerald-700 truncate">Photo ready</p>
+                                        <button type="button" onclick="clearUploadedPhoto()" class="text-[11px] font-bold text-brand-red hover:underline mt-0.5">Remove photo</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Product Video (Max 60 sec)</label>
+                                <label class="cursor-pointer w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-red hover:bg-red-700 text-white text-xs font-bold">
+                                    <i class="fa-solid fa-video text-sm"></i><span>Choose Video from Gallery</span>
+                                    <input id="prod-video-file" type="file" accept="video/*" class="hidden" onchange="handleVideoFileUpload(event)" />
+                                </label>
+                                <div id="prod-video-preview-wrap" class="hidden mt-2 flex items-center gap-3 p-2 rounded-xl bg-neutral-50 border border-neutral-200">
+                                    <video id="prod-video-preview" src="" controls class="w-24 h-14 object-cover rounded-lg bg-black"></video>
+                                    <div class="flex-1 min-w-0">
+                                        <p id="prod-video-status" class="text-xs font-semibold text-emerald-700 truncate">Video ready</p>
+                                        <button type="button" onclick="clearUploadedVideo()" class="text-[11px] font-bold text-brand-red hover:underline mt-0.5">Remove video</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Product Description</label>
+                                <textarea id="prod-desc" rows="4" placeholder="Write product details..." class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm"></textarea>
+                            </div>
+                            <div class="sm:col-span-2 flex flex-wrap gap-3 pt-1">
+                                <button type="submit" id="save-product-btn" class="bg-brand-red hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl text-sm"><i class="fa-solid fa-plus mr-1.5"></i>Save Product</button>
+                                <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden px-5 py-3 rounded-xl border border-neutral-300 text-neutral-700 font-semibold text-sm">Cancel Edit</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-200 overflow-x-auto">
+                        <h2 class="text-xl font-black text-black mb-4">Your Products</h2>
+                        <table class="w-full text-left border-collapse min-w-[600px]">
+                            <thead>
+                                <tr class="border-b border-neutral-200 text-xs uppercase text-neutral-500">
+                                    <th class="py-3 pr-4">Name</th><th class="py-3 pr-4">Category</th><th class="py-3 pr-4">Price</th><th class="py-3 pr-4">Media</th><th class="py-3 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-tbody" class="divide-y divide-neutral-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="admin-tab-categories" class="admin-tab-content hidden space-y-6">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-200">
+                        <h2 class="text-xl font-black text-black mb-4">Add New Category</h2>
+                        <form onsubmit="handleAddCategory(event)" class="flex flex-col sm:flex-row gap-3">
+                            <input id="new-category-name" type="text" required placeholder="e.g., 2 Track Sliding Windows" class="flex-1 px-4 py-2.5 rounded-xl border border-neutral-300 text-sm" />
+                            <button type="submit" class="bg-brand-red hover:bg-red-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm shrink-0"><i class="fa-solid fa-plus mr-1.5"></i>Add Category</button>
+                        </form>
+                    </div>
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-200">
+                        <h2 class="text-xl font-black text-black mb-4">Existing Categories</h2>
+                        <div id="admin-categories-list" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <div id="admin-tab-about" class="admin-tab-content hidden">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-200">
+                        <h2 class="text-xl font-black text-black mb-4">Edit About Us Content</h2>
+                        <form id="about-form" onsubmit="handleSaveAbout(event)" class="space-y-4">
+                            <div><label class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">Heading *</label><input id="about-edit-heading" type="text" required class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm" /></div>
+                            <div><label class="block text-xs font-bold uppercase text-neutral-600 mb-1.5">About Us Text *</label><textarea id="about-edit-body" rows="7" required class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm"></textarea></div>
+                            <button type="submit" class="bg-brand-red hover:bg-red-700 text-white font-bold px-6 py-3 rounded-xl text-sm"><i class="fa-solid fa-floppy-disk mr-1.5"></i>Save About Us</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="admin-tab-enquiries" class="admin-tab-content hidden">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-neutral-200">
+                        <h2 class="text-xl font-black text-black mb-4">Client Enquiries</h2>
+                        <div id="admin-enquiries-list" class="space-y-4"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-brand-dark text-neutral-400 border-t border-neutral-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <p>© <span id="footer-year"></span> FLYken Service uPVC. All rights reserved.</p>
+            <button onclick="openAdminLoginModal()" class="px-4 py-2 rounded-xl bg-neutral-900 hover:bg-brand-red text-neutral-200 hover:text-white border border-neutral-700 transition-colors font-bold">
+                <i class="fa-solid fa-lock mr-1.5"></i>Admin Login
+            </button>
+        </div>
+    </footer>
+
+    <div id="product-detail-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-enter">
+            <div class="relative bg-neutral-950 h-64 sm:h-80 w-full overflow-hidden rounded-t-3xl">
+                <div id="detail-media-container" class="w-full h-full flex items-center justify-center"></div>
+                <button onclick="closeModal('product-detail-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-brand-red flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="detail-category" class="px-3 py-1 rounded-full bg-red-50 text-brand-red text-xs font-bold uppercase"></span>
+                    <span id="detail-price" class="text-lg font-black text-black"></span>
+                </div>
+                <h2 id="detail-name" class="text-2xl font-black text-black"></h2>
+                <p id="detail-desc" class="text-sm text-neutral-600 leading-relaxed whitespace-pre-line"></p>
+                <button id="detail-enquire-btn" class="w-full bg-brand-red hover:bg-red-700 text-white font-bold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-base"></i> Enquire Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="enquiry-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl modal-enter p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-black text-black">Product Enquiry</h2>
+                <button onclick="closeModal('enquiry-modal')" class="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="bg-neutral-50 border border-neutral-200 rounded-2xl p-4 mb-4">
+                <p id="enq-product-name" class="font-black text-black text-base"></p>
+                <div class="flex items-center justify-between text-xs mt-1">
+                    <span id="enq-product-category" class="text-brand-red font-bold"></span>
+                    <span id="enq-product-price" class="font-extrabold text-black"></span>
+                </div>
+            </div>
+            <form onsubmit="handleEnquirySubmit(event)" class="space-y-4">
+                <input id="enq-name" type="text" required placeholder="Full Name *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm" />
+                <div class="grid grid-cols-2 gap-3">
+                    <input id="enq-phone" type="tel" required placeholder="Phone Number *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm" />
+                    <input id="enq-pin" type="text" required placeholder="PIN Code *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm" />
+                </div>
+                <textarea id="enq-address" rows="3" required placeholder="Full Address *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm"></textarea>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-2xl text-sm flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-lg"></i> Send Enquiry on WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl modal-enter p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-xl font-black text-black">Admin Login</h2>
+                <button onclick="closeModal('admin-login-modal')" class="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <input id="admin-password" type="password" required placeholder="Enter password" class="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm" />
+                <button type="submit" class="w-full bg-brand-red hover:bg-red-700 text-white font-bold py-3 rounded-xl text-sm">Unlock Admin Panel</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 right-6 z-[60] hidden max-w-xs bg-brand-dark text-white px-5 py-3.5 rounded-2xl shadow-2xl text-sm font-semibold border border-neutral-700"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = 'flyken-service-upvc';
+        const ADMIN_PASSCODE = '2008';
+        let db = null, auth = null, currentUser = null, isAdmin = false;
+        let categories = [], products = [], enquiries = [], activeCategory = 'All', selectedProductForEnquiry = null;
+        let uploadedPhotoDataUrl = '', uploadedVideoDataUrl = '';
+        let aboutContent = {
+            heading: 'Welcome to FLYken Service uPVC',
+            body: 'Based in Bauria Burikhali, Howrah, West Bengal (711310), FLYken Service uPVC supplies durable uPVC windows and doors across India.'
+        };
+
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function getDisplayPrice(price, priceUnit = '/ sq.ft') {
+            const trimmed = String(price || '').trim();
+            if (!trimmed) return 'Price on Enquiry';
+            const formatted = trimmed.startsWith('₹') ? trimmed : `₹${trimmed}`;
+            return (!priceUnit || priceUnit === 'Fixed Price') ? formatted : `${formatted} ${priceUnit}`;
+        }
+        window.showToast = function (msg, isError = false) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.className = `fixed bottom-6 right-6 z-[60] max-w-xs px-5 py-3.5 rounded-2xl shadow-2xl text-sm font-semibold border ${isError ? 'bg-red-700 text-white border-red-500' : 'bg-brand-dark text-white border-neutral-700'}`;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 4000);
+        };
+        window.navigateTo = function (page) {
+            if (page === 'admin' && !isAdmin) return openAdminLoginModal();
+            document.querySelectorAll('.page-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`page-${page}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        window.toggleMobileMenu = function () {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+        window.openModal = id => document.getElementById(id).classList.remove('hidden');
+        window.closeModal = id => document.getElementById(id).classList.add('hidden');
+        window.openAdminLoginModal = () => isAdmin ? navigateTo('admin') : openModal('admin-login-modal');
+        window.handleBrandLogoClick = () => navigateTo('home');
+
+        function syncAdminNavVisibility() {
+            const dNav = document.getElementById('desktop-admin-nav');
+            const mNav = document.getElementById('mobile-admin-nav');
+            if (isAdmin) {
+                dNav?.classList.remove('hidden');
+                mNav?.classList.remove('hidden');
+            } else {
+                dNav?.classList.add('hidden');
+                mNav?.classList.add('hidden');
+            }
+        }
+
+        window.handleAdminLogin = function (e) {
+            e.preventDefault();
+            if (document.getElementById('admin-password').value.trim() !== ADMIN_PASSCODE) {
+                return showToast('Wrong password!', true);
+            }
+            isAdmin = true;
+            syncAdminNavVisibility();
+            closeModal('admin-login-modal');
+            renderAdminPanel();
+            navigateTo('admin');
+            showToast('Admin Panel unlocked!');
+        };
+        window.handleAdminLogout = () => {
+            isAdmin = false;
+            syncAdminNavVisibility();
+            navigateTo('home');
+        };
+        window.switchAdminTab = function (tab) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+        };
+
+        window.toggleCustomUnitInput = () => {
+            document.getElementById('custom-unit-wrapper').classList.toggle('hidden', document.getElementById('prod-price-unit').value !== 'custom');
+        };
+        window.clearUploadedPhoto = () => { uploadedPhotoDataUrl = ''; document.getElementById('prod-photo-preview-wrap').classList.add('hidden'); };
+        window.clearUploadedVideo = () => { uploadedVideoDataUrl = ''; document.getElementById('prod-video-preview-wrap').classList.add('hidden'); };
+
+        window.handlePhotoFileUpload = function (event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 900;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                        else { w = Math.round((w * maxDim) / h); h = maxDim; }
+                    }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    uploadedPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    document.getElementById('prod-photo-preview').src = uploadedPhotoDataUrl;
+                    document.getElementById('prod-photo-preview-wrap').classList.remove('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.handleVideoFileUpload = function (event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            if (file.size > 750 * 1024) return showToast('Video too large (max 750 KB).', true);
+            const reader = new FileReader();
+            reader.onload = e => {
+                uploadedVideoDataUrl = e.target.result;
+                document.getElementById('prod-video-preview').src = uploadedVideoDataUrl;
+                document.getElementById('prod-video-preview-wrap').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        function renderAboutContent() {
+            document.getElementById('about-display-heading').textContent = aboutContent.heading;
+            document.getElementById('about-display-body').textContent = aboutContent.body;
+            document.getElementById('about-edit-heading').value = aboutContent.heading;
+            document.getElementById('about-edit-body').value = aboutContent.body;
+        }
+
+        function renderCategoryTabs() {
+            const allCats = ['All', ...categories.map(c => c.name)];
+            document.getElementById('category-tabs').innerHTML = allCats.map(cat => `
+                <button onclick="selectCategory('${escapeHtml(cat)}')" class="shrink-0 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border ${cat === activeCategory ? 'bg-brand-red text-white border-brand-red' : 'bg-white text-neutral-700 border-neutral-300'}">${escapeHtml(cat)}</button>
+            `).join('');
+            const select = document.getElementById('prod-category');
+            select.innerHTML = categories.length ? categories.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('') : `<option value="">Add a category first</option>`;
+        }
+        window.selectCategory = cat => { activeCategory = cat; renderCategoryTabs(); renderProducts(); };
+
+        function createProductCardHTML(p) {
+            const fallbackImg = 'https://placehold.co/800x520/171717/FFFFFF?text=FLYken+Service+uPVC';
+            return `
+                <article class="group bg-white rounded-3xl overflow-hidden border border-neutral-200 shadow-sm flex flex-col">
+                    <div onclick="openProductDetail('${p.id}')" class="cursor-pointer relative w-full h-52 bg-neutral-100 overflow-hidden">
+                        <img src="${escapeHtml(p.photoUrl || fallbackImg)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-brand-red text-[11px] font-bold uppercase">${escapeHtml(p.category)}</span>
+                            <span class="text-sm font-black text-black">${escapeHtml(getDisplayPrice(p.price, p.priceUnit))}</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-black">${escapeHtml(p.name)}</h3>
+                        <p class="text-xs sm:text-sm text-neutral-500 mt-1.5 flex-1">${escapeHtml(p.description || '')}</p>
+                        <button onclick="openEnquiryModal('${p.id}')" class="mt-4 w-full bg-brand-red hover:bg-red-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Enquire Now
+                        </button>
+                    </div>
+                </article>`;
+        }
+
+        function renderProducts() {
+            const emptyHTML = `<div class="col-span-full text-center py-14 bg-white rounded-3xl border border-dashed border-neutral-300 text-neutral-500">No products added yet.</div>`;
+            document.getElementById('home-products-grid').innerHTML = products.length ? products.slice(0, 3).map(createProductCardHTML).join('') : emptyHTML;
+            const filtered = activeCategory === 'All' ? products : products.filter(p => p.category === activeCategory);
+            document.getElementById('products-grid').innerHTML = filtered.length ? filtered.map(createProductCardHTML).join('') : emptyHTML;
+        }
+
+        window.openProductDetail = function (id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('detail-media-container').innerHTML = p.videoUrl
+                ? `<video src="${escapeHtml(p.videoUrl)}" controls autoplay class="w-full h-full object-contain bg-black"></video>`
+                : `<img src="${escapeHtml(p.photoUrl || 'https://placehold.co/800x520/171717/FFFFFF?text=FLYken+Service+uPVC')}" class="w-full h-full object-cover" />`;
+            document.getElementById('detail-category').textContent = p.category;
+            document.getElementById('detail-price').textContent = getDisplayPrice(p.price, p.priceUnit);
+            document.getElementById('detail-name').textContent = p.name;
+            document.getElementById('detail-desc').textContent = p.description || '';
+            document.getElementById('detail-enquire-btn').onclick = () => { closeModal('product-detail-modal'); openEnquiryModal(p.id); };
+            openModal('product-detail-modal');
+        };
+
+        window.openEnquiryModal = function (id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            selectedProductForEnquiry = p;
+            document.getElementById('enq-product-name').textContent = p.name;
+            document.getElementById('enq-product-category').textContent = p.category;
+            document.getElementById('enq-product-price').textContent = getDisplayPrice(p.price, p.priceUnit);
+            openModal('enquiry-modal');
+        };
+
+        window.handleEnquirySubmit = async function (e) {
+            e.preventDefault();
+            if (!selectedProductForEnquiry) return;
+            const data = {
+                productId: selectedProductForEnquiry.id,
+                productName: selectedProductForEnquiry.name,
+                productCategory: selectedProductForEnquiry.category,
+                productPrice: getDisplayPrice(selectedProductForEnquiry.price, selectedProductForEnquiry.priceUnit),
+                clientName: document.getElementById('enq-name').value.trim(),
+                phone: document.getElementById('enq-phone').value.trim(),
+                pin: document.getElementById('enq-pin').value.trim(),
+                address: document.getElementById('enq-address').value.trim(),
+                createdAt: new Date().toISOString()
+            };
+            if (db) {
+                try { await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'enquiries'), data); } catch (err) { console.error(err); }
+            }
+            const msg = `*New Product Enquiry — FLYken Service uPVC*\nProduct: ${data.productName}\nName: ${data.clientName}\nPhone: ${data.phone}\nPIN: ${data.pin}\nAddress: ${data.address}`;
+            window.open(`https://wa.me/919836045589?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+            closeModal('enquiry-modal');
+            e.target.reset();
+        };
+
+        function renderAdminPanel() {
+            document.getElementById('admin-products-tbody').innerHTML = products.map(p => `
+                <tr>
+                    <td class="py-3 pr-4 font-semibold">${escapeHtml(p.name)}</td>
+                    <td class="py-3 pr-4">${escapeHtml(p.category)}</td>
+                    <td class="py-3 pr-4 font-bold">${escapeHtml(getDisplayPrice(p.price, p.priceUnit))}</td>
+                    <td class="py-3 pr-4">${p.photoUrl ? 'Photo' : ''} ${p.videoUrl ? 'Video' : ''}</td>
+                    <td class="py-3 text-right">
+                        <button onclick="startEditProduct('${p.id}')" class="px-3 py-1 rounded-lg bg-neutral-100 text-xs font-bold mr-1">Edit</button>
+                        <button onclick="handleDeleteProduct('${p.id}')" class="px-3 py-1 rounded-lg bg-red-50 text-brand-red text-xs font-bold">Delete</button>
+                    </td>
+                </tr>`).join('') || `<tr><td colspan="5" class="py-6 text-center text-neutral-400">No products yet.</td></tr>`;
+
+            document.getElementById('admin-categories-list').innerHTML = categories.map(c => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-50 border">
+                    <span class="font-semibold text-sm">${escapeHtml(c.name)}</span>
+                    <button onclick="handleDeleteCategory('${c.id}')" class="px-3 py-1 rounded-lg bg-red-50 text-brand-red text-xs font-bold">Delete</button>
+                </div>`).join('') || `<p class="text-sm text-neutral-400">No categories yet.</p>`;
+
+            document.getElementById('enquiry-count-badge').textContent = enquiries.length;
+            document.getElementById('admin-enquiries-list').innerHTML = enquiries.map(eq => `
+                <div class="p-4 rounded-2xl border bg-neutral-50 space-y-1 text-xs">
+                    <div class="font-black text-sm">${escapeHtml(eq.clientName)} • ${escapeHtml(eq.phone)}</div>
+                    <div><strong>Product:</strong> ${escapeHtml(eq.productName)}</div>
+                    <div><strong>Address:</strong> ${escapeHtml(eq.address)} (PIN: ${escapeHtml(eq.pin)})</div>
+                </div>`).join('') || `<p class="text-sm text-neutral-400">No enquiries yet.</p>`;
+        }
+
+        window.handleAddCategory = async function (e) {
+            e.preventDefault();
+            const input = document.getElementById('new-category-name');
+            const name = input.value.trim();
+            if (!name) return;
+            input.value = '';
+            const payload = { name, createdAt: new Date().toISOString() };
+            if (!db) return showToast('Database not connected!', true);
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'categories'), payload);
+                showToast('Category added & synced!');
+            } catch (err) {
+                showToast('Error: ' + err.message, true);
+            }
+        };
+
+        window.handleDeleteCategory = async function (id) {
+            if (!db) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'categories', id));
+                showToast('Category deleted.');
+            } catch (err) { showToast('Error: ' + err.message, true); }
+        };
+
+        window.handleSaveProduct = async function (e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-product-id').value.trim();
+            const category = document.getElementById('prod-category').value.trim();
+            const name = document.getElementById('prod-name').value.trim();
+            const price = document.getElementById('prod-price').value.trim();
+            const unitSelect = document.getElementById('prod-price-unit').value;
+            const priceUnit = unitSelect === 'custom' ? document.getElementById('prod-custom-unit').value.trim() : unitSelect;
+            const description = document.getElementById('prod-desc').value.trim();
+            if (!category || !name) return showToast('Category & Name required.', true);
+            if (!db) return showToast('Database not connected!', true);
+
+            const payload = {
+                category, name, price, priceUnit,
+                photoUrl: uploadedPhotoDataUrl || '',
+                videoUrl: uploadedVideoDataUrl || '',
+                description, updatedAt: new Date().toISOString()
+            };
+            try {
+                if (editId) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', editId), payload);
+                    showToast('Product updated!');
+                } else {
+                    payload.createdAt = new Date().toISOString();
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'products'), payload);
+                    showToast('Product added & synced to all clients!');
+                }
+                resetProductForm();
+            } catch (err) {
+                showToast('Error: ' + err.message, true);
+            }
+        };
+
+        window.startEditProduct = function (id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('edit-product-id').value = p.id;
+            document.getElementById('prod-category').value = p.category;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-price').value = p.price || '';
+            document.getElementById('prod-desc').value = p.description || '';
+            uploadedPhotoDataUrl = p.photoUrl || '';
+            uploadedVideoDataUrl = p.videoUrl || '';
+            document.getElementById('product-form-title').textContent = 'Edit Product';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+        };
+
+        window.resetProductForm = function () {
+            document.getElementById('product-form').reset();
+            document.getElementById('edit-product-id').value = '';
+            document.getElementById('product-form-title').textContent = 'Add New Product';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            clearUploadedPhoto();
+            clearUploadedVideo();
+        };
+
+        window.handleDeleteProduct = async function (id) {
+            if (!db) return;
+            try {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
+                showToast('Product deleted.');
+            } catch (err) { showToast('Error: ' + err.message, true); }
+        };
+
+        window.handleSaveAbout = async function (e) {
+            e.preventDefault();
+            aboutContent = {
+                heading: document.getElementById('about-edit-heading').value.trim(),
+                body: document.getElementById('about-edit-body').value.trim()
+            };
+            renderAboutContent();
+            if (!db) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'about'), aboutContent);
+                showToast('About Us updated!');
+            } catch (err) { showToast('Error: ' + err.message, true); }
+        };
+
+        async function init() {
+            syncAdminNavVisibility();
+            renderAboutContent();
+            renderCategoryTabs();
+            renderProducts();
+            try {
+                const firebaseConfig = {
+                    apiKey: "AIzaSyC9sJKdihwKELrgButdhkbjsSryqxwDZOw",
+                    authDomain: "flyken-service-upvc.firebaseapp.com",
+                    projectId: "flyken-service-upvc",
+                    storageBucket: "flyken-service-upvc.firebasestorage.app",
+                    messagingSenderId: "65500408080",
+                    appId: "1:65500408080:web:5c5b2f1ea0e6c8c4e55d95"
+                };
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+                signInAnonymously(auth).catch(err => console.warn('Anon auth warning:', err));
+                onAuthStateChanged(auth, user => { currentUser = user; });
+
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'categories'), snap => {
+                    categories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderCategoryTabs();
+                    if (isAdmin) renderAdminPanel();
+                });
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'products'), snap => {
+                    products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    renderProducts();
+                    if (isAdmin) renderAdminPanel();
+                });
+                onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'about'), snap => {
+                    if (snap.exists()) { aboutContent = { ...aboutContent, ...snap.data() }; renderAboutContent(); }
+                });
+                onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'enquiries'), snap => {
+                    enquiries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                    if (isAdmin) renderAdminPanel();
+                });
+            } catch (err) {
+                console.error(err);
+                showToast('Firebase init error: ' + err.message, true);
+            }
+        }
+        init();
+    </script>
+</body>
+</html>
